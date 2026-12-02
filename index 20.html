@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cars for sale | East Rand</title>
+<meta name="description" content="Browse current stock with prices and photos. Message on WhatsApp to view or book a car.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#0f1b2d;--mut:#667085;--bg:#f3f4f7;--card:#fff;--line:#e3e6ec;--navy:#0b1b3a;--navy2:#143275;--accent:#e8590c;--wa:#128c4a;--ok:#0f7a43;--okbg:#e5f5ec}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1f6;--mut:#9aa4b5;--bg:#0b101a;--card:#131a27;--line:#243044;--ok:#5fd394;--okbg:#10301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px 0 40px}
+.kick{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffb98a;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(1.9rem,6.5vw,3rem);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+header p{margin:0 0 22px;max-width:50ch;color:#cdd7ee;font-size:1.02rem}
+.hero{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px}
+.stat{color:#cdd7ee;font-size:.92rem}
+.stat b{color:#fff;font-size:1.15rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar input,.bar select{font:inherit;font-size:.95rem;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.bar input{grid-column:1/-1}
+@media(min-width:760px){.bar .wrap{grid-template-columns:2fr 1fr 1fr}.bar input{grid-column:auto}}
+.count{color:var(--mut);margin:20px 0 12px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding-bottom:44px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,27,45,.04);transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.car:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,27,45,.12)}}
+.pic{aspect-ratio:4/3;background:#dde1e8;position:relative;display:grid;place-items:center;color:#7a8394;font-size:.85rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yr{position:absolute;left:12px;top:12px;background:rgba(11,27,58,.88);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;z-index:1}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.mk{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.car h2{margin:2px 0 0;font-size:1.12rem;font-weight:700;line-height:1.25}
+.price{font-size:1.65rem;font-weight:800;letter-spacing:-.02em}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.spec div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.spec small{display:block;color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.spec b{font-size:.9rem;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--okbg);color:var(--ok);font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.meta{color:var(--mut);font-size:.84rem}
+details{font-size:.88rem}
+summary{cursor:pointer;font-weight:600;color:var(--navy2)}
+@media(prefers-color-scheme:dark){summary{color:#9db4ff}}
+details .f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+details .f span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.78rem;color:var(--mut)}
+.btns{display:flex;gap:10px;margin-top:auto}
+.btns a{flex:1;text-align:center;padding:12px 8px;border-radius:10px;font-weight:700;text-decoration:none;font-size:.95rem}
+.wa{background:var(--wa);color:#fff}
+.more{border:1.5px solid var(--line);color:var(--ink)}
+a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.empty{padding:40px 0;color:var(--mut)}
+footer{background:var(--navy);color:#a9b6d3;padding:26px 0 40px;font-size:.85rem}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="kick" id="kick"></span>
+<h1>Cars for sale</h1>
+<p>Current stock with prices and photos. Tap WhatsApp on any car to ask a question or book a viewing.</p>
+<div class="hero"><a class="cta" id="cta" href="#">Chat on WhatsApp</a><span class="stat"><b id="n">0</b> cars available</span></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="Search make or model, e.g. Renault" aria-label="Search cars">
+<select id="mk" aria-label="Filter by make"><option value="">All makes</option></select>
+<select id="sort" aria-label="Sort cars">
+<option value="new">Newest added</option>
+<option value="lo">Price: low to high</option>
+<option value="hi">Price: high to low</option>
+<option value="km">Lowest mileage</option>
+</select>
+</div></div>
+
+<main class="wrap">
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+</main>
+
+<footer><div class="wrap"><span id="foot"></span></div></footer>
+
+<script>
+/* ============ EDIT THIS SECTION ============ */
+const SETTINGS = {
+  sellerName: "Mishack Rapeu",            // shown in the footer
+  dealership: "East Rand Multifranchise",
+  whatsapp: "27762210268",                // country code, no + or spaces
+  showDealerLink: false,                  // true = show a "Full details" button to the dealership page
+};
+
+/* One block per car. Newest car goes at the TOP.
+   PHOTOS: upload a photo to the repo named after the stock number with "/" as "-", e.g. 1824446-1.jpg.
+   It shows up automatically. (To use a different file name, write it in img.) */
+const CARS = [
+  {
+    "stock": "1828004/1",
+    "title": "CHERY Tiggo 4 Cross 1.5 Lit",
+    "year": 2026,
+    "price": 299900,
+    "kms": 3336,
+    "colour": "White",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "Yes",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=4F401A7B-6724-4834-ADF4-1F1DECC36F25"
+  },
+  {
+    "stock": "1824446/1",
+    "title": "FORD Ranger 2.3 Wildtrak A/T Double Cab",
+    "year": 2026,
+    "price": 779900,
+    "kms": 8000,
+    "colour": "Orange",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "ABS",
+      "Air Conditioner",
+      "Driver & Passenger Airbags",
+      "Bluetooth",
+      "Central Locking",
+      "Electric Windows (Front)",
+      "Electric Windows (Rear)",
+      "Reverse Camera",
+      "Side Steps",
+      "Towbar"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=2D889725-1E8F-4C88-9613-BCEB1EA471B3"
+  },
+  {
+    "stock": "1751015/1",
+    "title": "HONDA Elevate Comfort 1.5 6MT",
+    "year": 2025,
+    "price": 257800,
+    "kms": 31284,
+    "colour": "Meteoroid Gray",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=CFCB8366-AA37-4475-A9ED-3346A7A0224B"
+  },
+  {
+    "stock": "1819689/1",
+    "title": "HYUNDAI Bakkie 2.6 Skd A/C Deck F/L",
+    "year": 2026,
+    "price": 399900,
+    "kms": 10,
+    "colour": "White",
+    "fuel": "Diesel",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=887AB447-ADF0-4508-B8D3-3C1965A9CFDD"
+  },
+  {
+    "stock": "1635815/1",
+    "title": "MITSUBISHI Pajero Sport 2.4 4x4 A/T MY21",
+    "year": 2021,
+    "price": 464900,
+    "kms": 87789,
+    "colour": "White Diamond",
+    "fuel": "Diesel",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "Driver & Passenger Airbags",
+      "Bluetooth",
+      "Central Locking",
+      "Electric Windows (Front)",
+      "Electric Windows (Rear)",
+      "Leather Seats",
+      "Radio/USB"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=92ECCA07-5885-4DB7-9496-3A3E8685CBF4"
+  },
+  {
+    "stock": "1821271/1",
+    "title": "OMODA C5 1.5t Style",
+    "year": 2025,
+    "price": 325900,
+    "kms": 38722,
+    "colour": "White",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=0297D533-6B96-4646-844C-9D015621D277"
+  },
+  {
+    "stock": "1691466/1",
+    "title": "RENAULT Duster 1.2L Turbo Zen 4WD MHEV",
+    "year": 2025,
+    "price": 400900,
+    "kms": 28111,
+    "colour": "Metallic Terracotta Brown",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=E7B44660-4847-47EF-88B9-3F235543C8EE"
+  },
+  {
+    "stock": "1700431/1",
+    "title": "RENAULT Duster 1.3L Turbo Zen EDC 4x2",
+    "year": 2026,
+    "price": 365900,
+    "kms": 29327,
+    "colour": "Base White",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=704442FF-52AD-42AB-A72A-FFDDCF8AB621"
+  },
+  {
+    "stock": "1739473/1",
+    "title": "RENAULT Kiger 1.0 Turbo Intens CVT",
+    "year": 2026,
+    "price": 284900,
+    "kms": 29065,
+    "colour": "Metallic Silver, Black Roof",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=B276DCE1-B883-4402-9687-B698E529CE76"
+  },
+  {
+    "stock": "1746970/1",
+    "title": "RENAULT Captur 1.3L Turbo Iconic EDC",
+    "year": 2026,
+    "price": 406900,
+    "kms": 28234,
+    "colour": "Metallic Iron Blue, Black Roof",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=5AF026CE-15B8-4D1E-9F22-30ABA6148660"
+  },
+  {
+    "stock": "1746968/1",
+    "title": "RENAULT Captur 1.3L Turbo Techno EDC",
+    "year": 2026,
+    "price": 455900,
+    "kms": 33,
+    "colour": "Metallic Passion Red, Black Roof",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=3DD6BEFF-5113-4087-82D3-6F4DDCF8A699"
+  },
+  {
+    "stock": "1748800/1",
+    "title": "RENAULT Kwid 1.0L Climber (S&C Airbags)",
+    "year": 2026,
+    "price": 170900,
+    "kms": 18433,
+    "colour": "Metallic Silver",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=0EF4D2FA-2DB9-4092-AB30-F28158E88A87"
+  },
+  {
+    "stock": "1784158/1",
+    "title": "RENAULT Kiger 1.0 Turbo Intens CVT",
+    "year": 2026,
+    "price": 289900,
+    "kms": 100,
+    "colour": "Metallic Red, Black Roof",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=E35C7302-0DDD-4270-8B3F-6F89116FBB24"
+  },
+  {
+    "stock": "1804677/1",
+    "title": "RENAULT Triber 1.0L Techno",
+    "year": 2026,
+    "price": 234900,
+    "kms": 1500,
+    "colour": "Base White",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "Yes",
+    "features": [
+      "Air Conditioner",
+      "Driver & Passenger Airbags",
+      "Apple CarPlay | Android Auto",
+      "Bluetooth",
+      "Central Locking",
+      "Cloth Trim",
+      "Convenience Telephony",
+      "Electric Windows (Front)",
+      "Electric Windows (Rear)",
+      "Radio/USB",
+      "Smash and Grab"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=ACB5B163-23BF-4953-A741-481B5888F154"
+  },
+  {
+    "stock": "1832039/1",
+    "title": "SUZUKI Swift 1.2 GL",
+    "year": 2025,
+    "price": 209900,
+    "kms": 27425,
+    "colour": "White",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "Bluetooth",
+      "Central Locking",
+      "Cloth Trim",
+      "Electric Windows (Front)",
+      "Radio/USB"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=1F425431-FE1B-4B74-8EEF-942AA4CC7613"
+  },
+  {
+    "stock": "1827154/1",
+    "title": "SUZUKI Ertiga 1.5 GA MT",
+    "year": 2026,
+    "price": 369900,
+    "kms": 100,
+    "colour": "Arctic White Pearl",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "Driver & Passenger Airbags",
+      "Central Locking",
+      "Cloth Trim",
+      "Electric Windows (Front)",
+      "Service Plan (balance of)"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=33CD19ED-0AED-4383-BD6D-CF189592D76C"
+  },
+  {
+    "stock": "1821249/1",
+    "title": "TATA Punch 1.2 Adventure",
+    "year": 2026,
+    "price": 204900,
+    "kms": 30343,
+    "colour": "Grey",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=B3CF759F-D3F6-49BA-924E-1DA99C50ADEF"
+  },
+  {
+    "stock": "1821247/1",
+    "title": "TATA Punch 1.2 Adventure +s",
+    "year": 2026,
+    "price": 209900,
+    "kms": 15356,
+    "colour": "White",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=A5D14DF1-EB2E-42BA-9A23-F08F66B9CEC6"
+  },
+  {
+    "stock": "1829395/1",
+    "title": "TOYOTA Cross 1.8 Xr Hybrid",
+    "year": 2024,
+    "price": 419900,
+    "kms": 19000,
+    "colour": "Grey",
+    "fuel": "Hybrid",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "ABS",
+      "Driver & Passenger Airbags",
+      "Bluetooth",
+      "Central Locking",
+      "Cruise Control",
+      "Electric Windows (Front)",
+      "Electric Windows (Rear)",
+      "Isofix Rear Seats",
+      "Leather Trim",
+      "Radio/USB",
+      "Service Plan (balance of)"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=C54C038E-8B46-4740-A400-EF1C4F3A8C48"
+  },
+  {
+    "stock": "1822829/1",
+    "title": "VOLKSWAGEN Polo Vivo 1.4 Life (5dr)",
+    "year": 2026,
+    "price": 259900,
+    "kms": 10192,
+    "colour": "Blue",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "Yes",
+    "maintenancePlan": "No",
+    "warranty": "Yes",
+    "features": [
+      "ABS",
+      "Air Conditioner",
+      "Airbags (Driver, Passenger & Sides)",
+      "Alloy Wheels",
+      "Apple CarPlay | Android Auto",
+      "Audio Control on Steering Wheel",
+      "Bluetooth",
+      "Central Locking Key",
+      "Cloth Trim",
+      "Comfort Access",
+      "Convenience Telephony",
+      "Electric Windows (Front)",
+      "Front Fog Lamps",
+      "Rear Park Distance Control",
+      "Reverse Camera"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=0C6A984F-29F7-4D48-B287-5668CE0CD6B7"
+  },
+  {
+    "stock": "1807107/1",
+    "title": "VOLKSWAGEN Polo Vivo 1.4 Life (5dr)",
+    "year": 2026,
+    "price": 274900,
+    "kms": 1000,
+    "colour": "Silver",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "Yes",
+    "maintenancePlan": "No",
+    "warranty": "Yes",
+    "features": [
+      "Alarm",
+      "Alloy Wheels",
+      "Apple CarPlay | Android Auto",
+      "Central Locking"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=57289830-1D9B-4C52-9965-DA4FA3D4D511"
+  },
+  {
+    "stock": "1832042/1",
+    "title": "TOYOTA Vitz 1.0 Xr AMT",
+    "year": 2025,
+    "price": 219900,
+    "kms": 14670,
+    "colour": "Silver",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "Driver & Passenger Airbags",
+      "Bluetooth",
+      "Central Locking",
+      "Cloth Trim",
+      "Electric Windows (Front)"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=AF189B2E-82A8-4AEB-9C07-9225FAD57FD0"
+  },
+  {
+    "stock": "1832027/1",
+    "title": "SUZUKI Swift 1.2 GL",
+    "year": 2025,
+    "price": 209900,
+    "kms": 22052,
+    "colour": "Silver",
+    "fuel": "Petrol",
+    "trans": "Manual",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [
+      "Central Locking",
+      "Cloth Trim",
+      "Electric Windows (Front)",
+      "Radio/USB"
+    ],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=EAEE1D1A-E08E-4F7C-B96B-E6A261E70DDB"
+  },
+  {
+    "stock": "1796444/2",
+    "title": "RENAULT Trafic 2.0L dCi Auto Evolution+",
+    "year": 2026,
+    "price": 969800,
+    "kms": 150,
+    "colour": "Metallic Highland Silver",
+    "fuel": "Diesel",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=CB3B4A31-8767-476F-8F35-C26097098FDE"
+  },
+  {
+    "stock": "1809979/1",
+    "title": "FORD Territory Titanium 1.8L Ecoboost A/T",
+    "year": 2026,
+    "price": 579900,
+    "kms": 5400,
+    "colour": "White",
+    "fuel": "Petrol",
+    "trans": "Automatic",
+    "servicePlan": "No",
+    "maintenancePlan": "No",
+    "warranty": "No",
+    "features": [],
+    "img": "",
+    "link": "https://aws-prod-stock-mobi.cms360.cloud/detail?stockGuid=A2C4AE4D-F2AF-4BC7-9C66-6159D370EE42"
+  }
+];
+
+/* ============================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
+const make = c => cap(c.title.split(" ")[0]);
+const model = c => c.title.split(" ").slice(1).join(" ");
+
+function card(c){
+  const msg = encodeURIComponent(`Hi, I'm interested in the ${c.year} ${c.title} (stock no. ${c.stock}). Is it still available?`);
+  const src = c.img || c.stock.replace("/","-") + ".jpg";
+  const plans = [["Warranty",c.warranty],["Service plan",c.servicePlan],["Maintenance plan",c.maintenancePlan]]
+    .filter(p => p[1] === "Yes").map(p => `<span class="tag">&#10003; ${p[0]}</span>`).join("");
+  const feat = (c.features && c.features.length)
+    ? `<details><summary>Features (${c.features.length})</summary><div class="f">${c.features.map(f=>`<span>${esc(f)}</span>`).join("")}</div></details>` : "";
+  const more = SETTINGS.showDealerLink && c.link ? `<a class="more" href="${esc(c.link)}" target="_blank" rel="noopener">Full details</a>` : "";
+  return `<article class="car"><div class="pic"><span class="yr">${esc(c.year)}</span><span>Photos on full details page</span><img src="${esc(src)}" alt="${esc(c.title)}" loading="lazy" onerror="this.remove()"></div>
+  <div class="body"><div><div class="mk">${esc(make(c))}</div><h2>${esc(model(c))}</h2></div>
+  <div class="price">R ${num(c.price)}</div>
+  <div class="spec"><div><small>Mileage</small><b>${num(c.kms)} km</b></div><div><small>Fuel</small><b>${esc(c.fuel)}</b></div><div><small>Gearbox</small><b>${esc(c.trans)}</b></div></div>
+  ${plans ? `<div class="tags">${plans}</div>` : ""}
+  <div class="meta">${esc(c.colour)} &middot; Stock no. ${esc(c.stock)}</div>
+  ${feat}
+  <div class="btns"><a class="wa" href="https://wa.me/${SETTINGS.whatsapp}?text=${msg}">WhatsApp</a>${more}</div></div></article>`;
+}
+
+function render(){
+  const q = $("q").value.trim().toLowerCase(), mk = $("mk").value, s = $("sort").value;
+  let list = CARS.filter(c => (c.title+" "+c.colour+" "+c.year).toLowerCase().includes(q) && (!mk || make(c) === mk));
+  if (s==="lo") list.sort((a,b)=>a.price-b.price);
+  if (s==="hi") list.sort((a,b)=>b.price-a.price);
+  if (s==="km") list.sort((a,b)=>a.kms-b.kms);
+  $("count").textContent = "Showing " + list.length + (list.length===1 ? " car" : " cars");
+  $("grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No cars match that search. Clear the search box or choose "All makes".</p>`;
+}
+
+$("n").textContent = CARS.length;
+$("kick").textContent = SETTINGS.dealership;
+$("cta").href = "https://wa.me/" + SETTINGS.whatsapp + "?text=" + encodeURIComponent("Hi, I'd like to know more about the cars you have for sale.");
+$("foot").innerHTML = `Listed by <b>${esc(SETTINGS.sellerName)}</b>, sales consultant at ${esc(SETTINGS.dealership)}. Prices and availability can change; confirm with the dealership.`;
+[...new Set(CARS.map(make))].sort().forEach(m => $("mk").insertAdjacentHTML("beforeend", `<option>${esc(m)}</option>`));
+["q","mk","sort"].forEach(id => $(id).addEventListener(id==="q"?"input":"change", render));
+render();
+</script>
+</body>
+</html>
